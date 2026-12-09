@@ -3,18 +3,21 @@
     "step": {
       "user": {
         "title": "MÁV / Volán járat követése",
-        "description": "GTFS forrás: URL vagy helyi fájl (pl. /config/gtfs/volan.zip). Járat: pl. 7311 vagy 7309. Megálló: a név egy része (pl. Ráckeve). A valós idejű URL/fejléc opcionális (fejléc formátum: Név: érték).",
+        "description": "Az adat alapból a Transitlandról jön: add meg az ingyenes Transitland API kulcsodat. Másik lehetőség: a 'GTFS zip' mezőbe URL vagy helyi fájl (pl. /config/gtfs/volan.zip), ez felülírja a Transitlandot.",
         "data": {
-          "gtfs_source": "GTFS zip (URL vagy fájl)",
-          "line": "Járat / vonatszám",
+          "line": "Járat / vonatszám (pl. 7311)",
           "stop": "Megálló neve (vagy része)",
+          "transitland_api_key": "Transitland API kulcs",
+          "transitland_feed": "Transitland feed ID",
+          "gtfs_source": "GTFS zip URL vagy fájl (opcionális, felülírja a Transitlandot)",
           "rt_url": "GTFS-Realtime TripUpdates URL (opcionális)",
-          "rt_header": "Valós idejű hitelesítő fejléc (opcionális)"
+          "rt_header": "Valós idejű hitelesítő fejléc, Név: érték (opcionális)"
         }
       }
     },
     "error": {
-      "cannot_connect": "A GTFS fájl nem tölthető le / olvasható (lásd napló).",
+      "no_source": "Add meg a Transitland API kulcsot vagy egy GTFS zip URL-t/útvonalat.",
+      "cannot_connect": "A GTFS fájl nem tölthető le / olvasható (rossz kulcs, nincs terjesztési engedély vagy hálózati hiba - lásd napló).",
       "no_departures": "Nincs indulás ezen a járaton ennél a megállónál."
     },
     "abort": { "already_configured": "Ez a járat/megálló már követve van." }

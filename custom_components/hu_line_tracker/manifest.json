@@ -1,7 +1,7 @@
 {
   "domain": "hu_line_tracker",
   "name": "HU Line Tracker (MÁV / Volán)",
-  "codeowners": ["@KKDavidd"],
+  "codeowners": ["@YOURUSER"],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/YOURUSER/hu_line_tracker",
@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/YOURUSER/hu_line_tracker/issues",
   "requirements": ["gtfs-realtime-bindings>=1.0.0"],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

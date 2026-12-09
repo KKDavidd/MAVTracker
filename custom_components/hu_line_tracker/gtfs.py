@@ -27,7 +27,20 @@ def parse_secs(v: str | None) -> int | None:
         return None
 
 
-async def async_get_gtfs(hass: HomeAssistant, source: str, dest: str) -> str:
+def resolve_source(cfg) -> tuple[str, dict | None]:
+    """Return (url_or_path, query_params). Explicit source wins, else Transitland."""
+    from .const import CONF_GTFS, CONF_TL_FEED, CONF_TL_KEY, DEFAULT_TL_FEED, TL_DOWNLOAD
+
+    src = (cfg.get(CONF_GTFS) or "").strip()
+    if src:
+        return src, None
+    feed = (cfg.get(CONF_TL_FEED) or DEFAULT_TL_FEED).strip()
+    return TL_DOWNLOAD.format(feed=feed), {"apikey": (cfg.get(CONF_TL_KEY) or "").strip()}
+
+
+async def async_get_gtfs(
+    hass: HomeAssistant, source: str, dest: str, params: dict | None = None
+) -> str:
     """Return a local path to the GTFS zip (downloads it if source is a URL)."""
     if not source.lower().startswith(("http://", "https://")):
         if not await hass.async_add_executor_job(Path(source).is_file):
@@ -39,7 +52,9 @@ async def async_get_gtfs(hass: HomeAssistant, source: str, dest: str) -> str:
     )
     session = async_get_clientsession(hass)
     tmp = dest + ".part"
-    async with session.get(source, timeout=aiohttp.ClientTimeout(total=900)) as resp:
+    async with session.get(
+        source, params=params, timeout=aiohttp.ClientTimeout(total=900)
+    ) as resp:
         resp.raise_for_status()
         fh = await hass.async_add_executor_job(open, tmp, "wb")
         try:

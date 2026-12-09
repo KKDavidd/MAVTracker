@@ -17,15 +17,24 @@ Kézi telepítés: másold a `custom_components/hu_line_tracker` mappát a `/con
 
 ## Beállítás
 
+Az adat alapból a [Transitlandról](https://www.transit.land) jön (Volánbusz feed: `f-volanbusz~hu`).
+
+1. Regisztrálj ingyen a Transitlanden, és kérj API kulcsot
+2. Az integráció beállításánál add meg a kulcsot, a járatszámot és a megállót
+
 | Mező | Leírás |
 |---|---|
-| GTFS zip | URL vagy helyi fájl, pl. `/config/gtfs/volan.zip`. A MÁV-csoport a GTFS-t igénylőlapon adja ki: https://www.mavcsoport.hu/gtfs-igenybejelento |
 | Járat / vonatszám | pl. `7311`. Egyezik a route short name / route id-val, vonatszámnál a trip short name-mel is |
 | Megálló | a név egy része, ékezet nélkül is (`rackeve` → `Ráckeve`) |
+| Transitland API kulcs | a letöltés `feeds/{feed}/download_latest_feed_version` végpontot használja |
+| Transitland feed ID | alapértelmezett: `f-volanbusz~hu` |
+| GTFS zip URL / fájl | opcionális, ha ki van töltve, ez felülírja a Transitlandot (pl. `/config/gtfs/volan.zip`) |
 | Realtime URL | opcionális GTFS-RT **TripUpdates** feed |
-| Realtime fejléc | opcionális, `Név: érték` formátumban (pl. API kulcs) |
+| Realtime fejléc | opcionális, `Név: érték` formátumban |
 
-Több járat/megálló: add hozzá az integrációt többször.
+A Transitland csak akkor adja ki a feedet, ha a forrás licence engedi a terjesztést. Ha a letöltés hibára fut (401/404), a naplóban látszik az ok, és használhatsz helyi fájlt vagy a MÁV-csoport GTFS-ét (https://www.mavcsoport.hu/gtfs-igenybejelento).
+
+Több járat/megálló: add hozzá az integrációt többször. Minden bejegyzés naponta egyszer tölti le a feedet.
 
 ## Entitások
 

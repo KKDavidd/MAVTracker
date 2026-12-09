@@ -3,18 +3,21 @@
     "step": {
       "user": {
         "title": "Track a MÁV / Volán line",
-        "description": "GTFS source: URL or a local path like /config/gtfs/volan.zip. Line: e.g. 7311 or 7309. Stop: part of the stop name (e.g. Ráckeve). Realtime URL/header are optional (header format: Name: value).",
+        "description": "Data comes from Transitland by default: paste your free Transitland API key. Alternatively fill 'GTFS zip' with a URL or local path (e.g. /config/gtfs/volan.zip), which overrides Transitland.",
         "data": {
-          "gtfs_source": "GTFS zip (URL or file path)",
-          "line": "Line / train number",
+          "line": "Line / train number (e.g. 7311)",
           "stop": "Stop name (or part of it)",
+          "transitland_api_key": "Transitland API key",
+          "transitland_feed": "Transitland feed ID",
+          "gtfs_source": "GTFS zip URL or file path (optional, overrides Transitland)",
           "rt_url": "GTFS-Realtime TripUpdates URL (optional)",
-          "rt_header": "Realtime auth header (optional)"
+          "rt_header": "Realtime auth header, Name: value (optional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Could not download/read the GTFS file (see log).",
+      "no_source": "Enter a Transitland API key or a GTFS zip URL/path.",
+      "cannot_connect": "Could not download/read the GTFS file (wrong key, no redistribution license or network error - see log).",
       "no_departures": "No departures found for that line at that stop."
     },
     "abort": { "already_configured": "This line/stop is already tracked." }

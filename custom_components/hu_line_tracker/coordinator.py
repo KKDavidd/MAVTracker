@@ -10,8 +10,10 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .const import CACHE_DIR, CONF_GTFS, CONF_LINE, CONF_RT_HEADER, CONF_RT_URL, CONF_STOP, DOMAIN
-from .gtfs import async_get_gtfs, load_schedule, parse_rt, resolve_delay, service_active
+from .const import CACHE_DIR, CONF_LINE, CONF_RT_HEADER, CONF_RT_URL, CONF_STOP, DOMAIN
+from .gtfs import (
+    async_get_gtfs, load_schedule, parse_rt, resolve_delay, resolve_source, service_active,
+)
 
 _LOGGER = logging.getLogger(__name__)
 STATIC_MAX_AGE = timedelta(hours=24)
@@ -30,10 +32,12 @@ class LineCoordinator(DataUpdateCoordinator):
 
         if self.schedule is None or self._loaded is None or now - self._loaded > STATIC_MAX_AGE:
             try:
+                source, params = resolve_source(cfg)
                 path = await async_get_gtfs(
                     self.hass,
-                    cfg[CONF_GTFS],
+                    source,
                     self.hass.config.path(CACHE_DIR, f"{self.entry.entry_id}.zip"),
+                    params,
                 )
                 self.schedule = await self.hass.async_add_executor_job(
                     load_schedule, path, cfg[CONF_LINE], cfg[CONF_STOP]
