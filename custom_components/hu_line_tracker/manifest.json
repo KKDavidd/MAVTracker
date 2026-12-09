@@ -1,7 +1,7 @@
 {
   "domain": "hu_line_tracker",
   "name": "HU Line Tracker (MÁV / Volán)",
-  "codeowners": ["@YOURUSER"],
+  "codeowners": ["@KKDavidd"],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/YOURUSER/hu_line_tracker",
