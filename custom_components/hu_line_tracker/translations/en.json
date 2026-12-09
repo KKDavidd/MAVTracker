@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Track a MÁV / Volán line",
+        "description": "GTFS source: URL or a local path like /config/gtfs/volan.zip. Line: e.g. 7311 or 7309. Stop: part of the stop name (e.g. Ráckeve). Realtime URL/header are optional (header format: Name: value).",
+        "data": {
+          "gtfs_source": "GTFS zip (URL or file path)",
+          "line": "Line / train number",
+          "stop": "Stop name (or part of it)",
+          "rt_url": "GTFS-Realtime TripUpdates URL (optional)",
+          "rt_header": "Realtime auth header (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not download/read the GTFS file (see log).",
+      "no_departures": "No departures found for that line at that stop."
+    },
+    "abort": { "already_configured": "This line/stop is already tracked." }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": { "name": "Next departure" },
+      "delay": { "name": "Delay" }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MÁV / Volán járat követése",
+        "description": "GTFS forrás: URL vagy helyi fájl (pl. /config/gtfs/volan.zip). Járat: pl. 7311 vagy 7309. Megálló: a név egy része (pl. Ráckeve). A valós idejű URL/fejléc opcionális (fejléc formátum: Név: érték).",
+        "data": {
+          "gtfs_source": "GTFS zip (URL vagy fájl)",
+          "line": "Járat / vonatszám",
+          "stop": "Megálló neve (vagy része)",
+          "rt_url": "GTFS-Realtime TripUpdates URL (opcionális)",
+          "rt_header": "Valós idejű hitelesítő fejléc (opcionális)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A GTFS fájl nem tölthető le / olvasható (lásd napló).",
+      "no_departures": "Nincs indulás ezen a járaton ennél a megállónál."
+    },
+    "abort": { "already_configured": "Ez a járat/megálló már követve van." }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": { "name": "Következő indulás" },
+      "delay": { "name": "Késés" }
+    }
+  }
+}
